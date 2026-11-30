@@ -37,5 +37,6 @@ tests/              unit/ y http/ (Vitest + supertest)
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/health` | Estado del servicio |
+| POST | `/drones` | Punto 1: recibe un reporte, guarda o actualiza el dron y devuelve `{ guardado, alerta }`. 201 alta · 200 actualización · 400 `{ guardado: false }` |
 
 Pedidos de prueba manual en `requests.http`.

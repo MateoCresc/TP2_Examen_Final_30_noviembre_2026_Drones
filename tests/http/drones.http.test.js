@@ -1,0 +1,49 @@
+import { describe, it, expect } from "vitest";
+import request from "supertest";
+import { buildTestApp } from "../helpers/buildTestApp.js";
+
+const enHelipuerto = { id: "DRN105", latitud: -34.6037, longitud: -58.3816, altura: 45 };
+const lejos = { id: "DRN105", latitud: -34.7, longitud: -58.5, altura: 45 };
+
+describe("POST /drones", () => {
+  it("responde 201 con guardado true y alerta null para un dron nuevo lejos de las zonas", async () => {
+    const res = await request(buildTestApp()).post("/drones").send(lejos);
+
+    expect(res.status).toBe(201);
+    expect(res.body).toEqual({ guardado: true, alerta: null });
+  });
+
+  it("responde 200 al actualizar un dron existente", async () => {
+    const app = buildTestApp();
+    await request(app).post("/drones").send(lejos);
+
+    const res = await request(app).post("/drones").send(lejos);
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ guardado: true, alerta: null });
+  });
+
+  it("devuelve la alerta con idZona, nombre, distanciaGPS y altura", async () => {
+    const res = await request(buildTestApp()).post("/drones").send(enHelipuerto);
+
+    expect(res.status).toBe(201);
+    expect(res.body).toEqual({
+      guardado: true,
+      alerta: { idZona: "Z01", nombre: "Helipuerto", distanciaGPS: 0, altura: 45 },
+    });
+  });
+
+  it("responde 400 con guardado false si la validación falla", async () => {
+    const res = await request(buildTestApp()).post("/drones").send({ ...enHelipuerto, id: "DRN" });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ guardado: false });
+  });
+
+  it("responde 400 con guardado false si no hay cuerpo", async () => {
+    const res = await request(buildTestApp()).post("/drones");
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ guardado: false });
+  });
+});

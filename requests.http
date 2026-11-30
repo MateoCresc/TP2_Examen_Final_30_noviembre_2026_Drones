@@ -1,5 +1,49 @@
+@base = http://localhost:3000
+
 ### Estado del servicio
-GET http://localhost:3000/health
+GET {{base}}/health
+
+### Punto 1 — Dron nuevo dentro del Helipuerto (Z01) por debajo de 150 m → 201 con alerta
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### Punto 1 — Mismo dron, se mueve lejos de las zonas → 200 (actualización), alerta null
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.7000, "longitud": -58.5000, "altura": 45 }
+
+### Punto 1 — Cerca del Hospital (Z02) pero a 100 m de altura (no inferior a la máxima) → sin alerta
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN200", "latitud": -34.6060, "longitud": -58.3850, "altura": 100 }
+
+### Punto 1 — Cerca del Hospital (Z02) a 60 m → alerta Z02
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN201", "latitud": -34.6062, "longitud": -58.3851, "altura": 60 }
+
+### Punto 1 — id inválido (5 caracteres) → 400 { guardado: false }
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN10", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### Punto 1 — altura negativa → 400 { guardado: false }
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": -1 }
+
+### Punto 1 — latitud como texto → 400 { guardado: false }
+POST {{base}}/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": "-34.6037", "longitud": -58.3816, "altura": 45 }
 
 ### Ruta inexistente (404)
-GET http://localhost:3000/no-existe
+GET {{base}}/no-existe
