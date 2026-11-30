@@ -1,0 +1,26 @@
+{
+  "name": "drones-api",
+  "version": "0.1.0",
+  "description": "API REST de monitoreo de drones y zonas restringidas (TP2 Examen Final 30/11/2026)",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.js",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.0"
+  }
+}

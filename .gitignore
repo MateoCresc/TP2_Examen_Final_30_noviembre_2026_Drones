@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.log
+coverage/
+.claude/settings.local.json
+.local/
+
+# OpenSpec / SDD (solo local)
+openspec/
+.claude/commands/opsx/
+.claude/skills/openspec-*/
