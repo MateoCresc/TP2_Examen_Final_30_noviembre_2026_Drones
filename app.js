@@ -8,7 +8,6 @@ export const createApp = ({ log = true } = {}) => {
   const app = express();
 
   if (log) app.use(logger);
-  app.use(express.json());
   const { router } = buildContainer();
   app.use(router);
   app.use(notFound);

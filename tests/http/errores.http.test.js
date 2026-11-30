@@ -10,14 +10,4 @@ describe("Manejo de errores HTTP", () => {
     expect(res.body.error.code).toBe("NOT_FOUND");
     expect(res.body.error.message).toContain("/no-existe");
   });
-
-  it("responde 400 INVALID_JSON ante un cuerpo mal formado", async () => {
-    const res = await request(buildTestApp())
-      .post("/health")
-      .set("Content-Type", "application/json")
-      .send('{"id": ');
-
-    expect(res.status).toBe(400);
-    expect(res.body.error.code).toBe("INVALID_JSON");
-  });
 });

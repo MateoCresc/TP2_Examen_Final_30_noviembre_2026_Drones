@@ -40,6 +40,17 @@ describe("POST /drones", () => {
     expect(res.body).toEqual({ guardado: false });
   });
 
+  it("responde 400 con guardado false si el JSON está mal formado y no modifica los datos", async () => {
+    const app = buildTestApp();
+    await request(app).post("/drones").send(lejos);
+
+    const res = await request(app).post("/drones").set("Content-Type", "application/json").send('{"id": ');
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ guardado: false });
+    expect((await request(app).get("/drones")).body).toMatchObject([lejos]);
+  });
+
   it("responde 400 con guardado false si no hay cuerpo", async () => {
     const res = await request(buildTestApp()).post("/drones");
 

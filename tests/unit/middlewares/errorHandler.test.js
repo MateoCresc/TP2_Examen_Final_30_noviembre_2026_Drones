@@ -18,6 +18,14 @@ describe("errorHandler", () => {
     expect(res.json).toHaveBeenCalledWith({ error: { code: "ALGO", message: "falló", details: [{ field: "x" }] } });
   });
 
+  it("traduce un JSON mal formado a 400 INVALID_JSON", () => {
+    const res = mockRes();
+    errorHandler({ type: "entity.parse.failed" }, {}, res, () => {});
+
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json.mock.calls[0][0].error.code).toBe("INVALID_JSON");
+  });
+
   it("responde 500 INTERNAL_ERROR ante un error inesperado", () => {
     const res = mockRes();
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
