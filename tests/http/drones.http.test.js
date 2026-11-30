@@ -47,3 +47,30 @@ describe("POST /drones", () => {
     expect(res.body).toEqual({ guardado: false });
   });
 });
+
+describe("GET /drones", () => {
+  it("responde 200 con lista vacía si no hay drones", async () => {
+    const res = await request(buildTestApp()).get("/drones");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([]);
+  });
+
+  it("responde 200 con cada dron, su última posición, altura y fecha de actualización", async () => {
+    const app = buildTestApp();
+    await request(app).post("/drones").send(lejos);
+    await request(app).post("/drones").send(enHelipuerto);
+    await request(app).post("/drones").send({ id: "DRN200", latitud: -34.6, longitud: -58.4, altura: 10 });
+
+    const res = await request(app).get("/drones");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(2);
+    expect(res.body[0]).toMatchObject(enHelipuerto);
+    expect(res.body[1]).toMatchObject({ id: "DRN200", latitud: -34.6, longitud: -58.4, altura: 10 });
+    for (const dron of res.body) {
+      expect(Object.keys(dron).sort()).toEqual(["altura", "fechaActualizacion", "id", "latitud", "longitud"]);
+      expect(Number.isNaN(Date.parse(dron.fechaActualizacion))).toBe(false);
+    }
+  });
+});

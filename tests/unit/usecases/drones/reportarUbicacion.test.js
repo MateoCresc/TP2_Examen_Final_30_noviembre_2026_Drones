@@ -5,7 +5,6 @@ import { ZonasMemoryDao } from "../../../../dao/zonas/zonas.memory.dao.js";
 
 const FECHA = new Date("2026-11-30T22:00:00.000Z");
 
-// Zonas propias del test para controlar distancias (fake con la misma interfaz que el DAO).
 const zonasFake = (zonas) => ({ getAll: async () => zonas.map((z) => ({ ...z })) });
 
 const armar = ({ zonasDao = new ZonasMemoryDao(), ahora = () => FECHA } = {}) => {
@@ -55,7 +54,6 @@ describe("reportarUbicacion", () => {
   });
 
   it("no genera alerta si está a 120 m o más", async () => {
-    // ~133 m al norte del helipuerto (0.0012° de latitud)
     const { useCases } = armar();
 
     const res = await useCases.reportarUbicacion({ ...enHelipuerto, latitud: -34.6025 });
@@ -70,7 +68,6 @@ describe("reportarUbicacion", () => {
     ]);
     const { useCases } = armar({ zonasDao });
 
-    // Punto a ~11 m de ZB y ~44 m de ZA
     const res = await useCases.reportarUbicacion({ ...enHelipuerto, latitud: -34.6041 });
 
     expect(res.alerta.idZona).toBe("ZB");

@@ -1,4 +1,3 @@
-// Registra método, ruta, status y duración de cada petición.
 export const logger = (req, res, next) => {
   const start = process.hrtime.bigint();
   res.on("finish", () => {

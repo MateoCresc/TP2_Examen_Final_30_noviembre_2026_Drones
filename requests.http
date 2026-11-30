@@ -45,5 +45,8 @@ Content-Type: application/json
 
 { "id": "DRN105", "latitud": "-34.6037", "longitud": -58.3816, "altura": 45 }
 
+### Punto 2 — Lista los drones con su última posición, altura y fecha de actualización → 200
+GET {{base}}/drones
+
 ### Ruta inexistente (404)
 GET {{base}}/no-existe

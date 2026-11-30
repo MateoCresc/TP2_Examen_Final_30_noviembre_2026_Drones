@@ -4,7 +4,6 @@ import { logger } from "./middlewares/logger.js";
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
-// Arma la app Express completa sin escuchar ningún puerto (permite testear con supertest).
 export const createApp = ({ log = true } = {}) => {
   const app = express();
 

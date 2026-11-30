@@ -1,4 +1,3 @@
-// Error de dominio con código, mensaje, status HTTP y detalles opcionales.
 export class AppError extends Error {
   constructor(code, message, statusCode = 500, details) {
     super(message);

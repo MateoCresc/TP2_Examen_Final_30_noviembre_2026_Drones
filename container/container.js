@@ -5,8 +5,6 @@ import { makeDronesUseCases } from "../usecases/drones/makeDronesUseCases.js";
 import { makeDronesController } from "../controllers/drones.controller.js";
 import { makeDronesRouter } from "../routes/drones.routes.js";
 
-// Composition Root: único lugar que conoce las implementaciones concretas.
-// Orden de armado: DAOs (factory) → casos de uso (makeXxxUseCases) → controladores → routers.
 export const buildContainer = () => {
   const { dronesDao, zonasDao } = createDaos();
 
